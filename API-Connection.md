@@ -70,7 +70,7 @@ __Syntax__
 connection.close() => Promise<boolean>
 ````
 
-Closes the current connection, or releases it back to the pool if it was opened from a [StaticPool](API-StaticPool) or [DynamicPool](DynamicPool)
+Closes the current connection.
 
 ##### Returns
 __Type__: Promise<boolean>
