@@ -1,3 +1,4 @@
+A Connection provides a single connection to a database source. It provides the ability to interact with a database through a common set of commands.
 ## Syntax
 ````
 new Connection( connection: string|ConnectionObject, driver?: DatabaseDriver )
