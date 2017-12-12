@@ -1,5 +1,9 @@
-# Welcome to the database-js wiki!
+# Database-js
+* [API](API)
+* [Examples](Examples)
+* [Drivers](Drivers)
 
+# About
 database-js was started to implement a common, promise based interface for SQL database access. The concept is to copy the Java pattern of using connection strings to identify the driver. Then provide wrappers around the implemented functionality to commonize the syntax and results.
 
 Thus if SQLite, MySQL and PostgreSQL all have a database named test with a table named states we can access the data the same way.
