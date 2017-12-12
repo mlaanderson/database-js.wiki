@@ -66,5 +66,73 @@ This is the preferred method for creating reusable statements as it forces the p
 #### close
 __Syntax__
 ````
-connection.close() => Promise<true>
+connection.close() => Promise<boolean>
 ````
+
+Closes the current connection, or releases it back to the pool if it was opened from a [StaticPool](API-StaticPool) or [DynamicPool](DynamicPool)
+
+##### Returns
+__Type__: Promise<boolean>
+
+Returns a boolean promise that always resolves to true unless an error occurs in which case the promise is rejected.
+
+#### isTransactionSupported
+__Syntax__
+````
+connection.isTransactionSupported() => boolean
+````
+Indicates whether the underlying driver supports transactions.
+
+##### Returns
+__Type__: boolean
+
+Returns true if the driver supports transactions, false if it does not or if the driver is a pre 1.3.0 driver which does not indicate transaction support.
+
+#### inTransaction
+__Syntax__
+````
+connection.inTransaction() => boolean
+````
+Indicates whether the underlying driver is currently in a transaction.
+
+##### Returns
+__Type__: boolean
+
+Returns true if the driver is currently in a transaction, false if it is not in a transaction or does not support transactions.
+
+#### beginTransaction
+__Syntax__
+````
+connection.beginTransaction() => Promise<boolean>
+````
+Begins a transaction on the underlying driver. Returns a promise to indicate if the transaction was successfully started.
+
+##### Returns
+__Type__: Promise<boolean>
+
+Returns a boolean promise which resolves to true if a transaction was started and false if one was not started. Transactions can fail to start if the driver does not support transactions.
+
+#### commit
+__Syntax__
+````
+connection.commit() => Promise<boolean>
+````
+Commits a transaction on the underlying driver. Returns a promise to indicate if the transaction was successfully committed.
+
+##### Returns
+__Type__: Promise<boolean>
+
+Returns a boolean promise which resolves to true if a transaction was committed and false if one was not committed. Transactions can fail to commit if no transaction was started, or if the driver does not support transactions.
+
+#### rollback
+__Syntax__
+````
+connection.rollback() => Promise<boolean>
+````
+Rolls back a transaction on the underlying driver. Returns a promise to indicate if the transaction was successfully rolled back.
+
+##### Returns
+__Type__: Promise<boolean>
+
+Returns a boolean promise which resolves to true if a transaction was rolled back and false if one was not rolled back. Transactions can fail to rolled back if no transaction was started, or if the driver does not support transactions.
+
