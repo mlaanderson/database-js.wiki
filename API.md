@@ -17,6 +17,37 @@ statement.query(username, password).then((rows) => {
 ````
 
 ## [StaticPool](API-StaticPool)
-
+````
+var pool = new StaticPool("database-js-postgres://user:password@host/database");
+var connection = pool.getConnection();
+var statement = connection.prepareStatement("SELECT username FROM users WHERE username = ? and password = crypt(?, password)");
+statement.query(username, password).then((rows) => {
+    if (rows.length == 1) {
+        console.log('Logged in as ', username);
+    } else {
+        console.log('Invalid user');
+    }
+    connection.close(); // the connection is released back to the pool
+}).catch((error) => {
+    console.log(error);
+    connection.close(); // the connection is released back to the pool
+});
+````
 
 ## [DynamicPool](API-DynamicPool)
+````
+var pool = new DynamicPool("database-js-postgres://user:password@host/database");
+var connection = pool.getConnection();
+var statement = connection.prepareStatement("SELECT username FROM users WHERE username = ? and password = crypt(?, password)");
+statement.query(username, password).then((rows) => {
+    if (rows.length == 1) {
+        console.log('Logged in as ', username);
+    } else {
+        console.log('Invalid user');
+    }
+    connection.close(); // the connection is released back to the pool
+}).catch((error) => {
+    console.log(error);
+    connection.close(); // the connection is released back to the pool
+});
+````
