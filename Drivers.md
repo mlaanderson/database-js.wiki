@@ -12,17 +12,17 @@ This page lists currently known drivers and some brief instructions on creating 
 Writing a new wrapper around an existing database implementation in Node is fairly straight forward. The [database-js-mysql](//github.com/mlaanderson/database-js-mysql) wrapper is a good place to start. Generally the pattern will be like this:
 ~~~~
 var baseDriver = require('base-driver');
-var m_connection = Symbol('connection');
 
 class Wrapper {
     constructor(connection) {
-        this[m_connection] = connection;
+        this.connection = connection;
+        this.transacton = false; // only needed if the database supports transactions
     }
 
     query(sql) {
         var self = this;
         return new Promise((resolve, reject) => {
-            self[m_connection].query(sql, (error, data, fields) => {
+            self.connection.query(sql, (error, data, fields) => {
                 if (error) {
                     reject(error);
                 } else {
@@ -34,7 +34,7 @@ class Wrapper {
 
     execute(sql) {
         return new Promise((resolve, reject) => {
-            self[m_connection].execute(sql, (error, data, fields) => {
+            self.connection.execute(sql, (error, data, fields) => {
                 if (error) {
                     reject(error);
                 } else {
@@ -47,12 +47,64 @@ class Wrapper {
     close() {
         var self = this;
         return new Promise((resolve, reject) => {
-            self[m_connection].close((err) => {
+            self.connection.close((err) => {
                 if (err) {
                     reject(err);
                 } else {
                     resolve();
                 }
+            });
+        });
+    }
+
+    /** From here down is only required for transaction support **/
+
+    isTransactionSupported() {
+        return true;
+    }
+
+    inTransaction() {
+        return this.transaction;
+    }
+
+    beginTransaction() {
+        var self = this;
+        return new Promise((resolve, reject) => {
+            this.execute("START TRANSACTION")
+            .then(() => {
+                self.transaction = true;
+                resolve(true);
+            })
+            .catch((error) => {
+                reject(error);
+            });
+        });
+    }
+
+    commit() {
+        var self = this;
+        return new Promise((resolve, reject) => {
+            this.execute("COMMIT")
+            .then(() => {
+                self.transaction = false;
+                resolve(true);
+            })
+            .catch((error) => {
+                reject(error);
+            });
+        });
+    }
+
+    rollback() {
+        var self = this;
+        return new Promise((resolve, reject) => {
+            this.execute("ROLLBACK")
+            .then(() => {
+                self.transaction = false;
+                resolve(true);
+            })
+            .catch((error) => {
+                reject(error);
             });
         });
     }
