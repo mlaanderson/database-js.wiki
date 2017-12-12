@@ -5,7 +5,7 @@ Drivers that need special handling for use in a pool can implement a static pool
 ````
 var Pool = require('database-js2').StaticPool; 
 
-var pool = new Pool('database-js-mysql://my_secret_username:my_secret_password@localhost:3306/my_top_secret_database');
+var pool = new Pool('database-js-mysql://my_secret_username:my_secret_password@localhost:3306/my_top_secret_database', 10);
 var connection = pool.getConnection();
 
 ...
