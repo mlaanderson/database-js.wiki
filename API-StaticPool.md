@@ -5,7 +5,9 @@ The StaticPool is a [Pool](Examples-Pools.md) implementation where the pools for
 * [Properties](#properties)
 * [Methods](#methods)
 # Syntax
-``new StaticPool( connection: string | ConnectionObject, poolSize: integer, driver?: DatabaseDriver )``
+```javascript
+new StaticPool( connection: string | ConnectionObject, poolSize: integer, driver?: DatabaseDriver )
+```
 
 ## Arguments
 | Parameter | Type | Description |
@@ -30,7 +32,9 @@ The StaticPool is a [Pool](Examples-Pools.md) implementation where the pools for
 Retrieves an available connection from the pool, or adds one if required.
 
 ### Syntax
-``getConnection() => PooledConnection``
+```javascript
+getConnection() => PooledConnection
+```
 
 ### Returns
 | Type | Description |
@@ -41,7 +45,9 @@ Retrieves an available connection from the pool, or adds one if required.
 Closes the pool and forces all connections in the pool to close;
 
 ### Syntax
-``close() => Promise<boolean>``
+```javascript
+close() => Promise<boolean>
+```
 
 ### Returns
 | Type | Description |
