@@ -14,7 +14,7 @@ Prepared statements are the preferred way to construct SQL statements with param
 
 * [Queries](Examples-PreparedStatement-Query)
 * [Inserts](Examples-PreparedStatement-Insert)
-* [BCrypt Password Query](Examples-PreparedStatement-BCrypt)
+    * [Insert or Update](Examples-PreparedStatement-Insert#insert-into-or-update)
 
 # Transactions
 Transactions, on supported databases, allow a series of statements to be executed and then either committed or rolled back as a batch. This allows more complex logic to be performed on the database back-end.
