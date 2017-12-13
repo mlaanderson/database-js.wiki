@@ -37,7 +37,7 @@ Retrieves an available connection from the pool, or adds one if required.
 |------|-------------|
 | [PooledConnection](API-PooledConnection) | The next available connection from the pool. <br/> If no connections are available, a new one is created. |
 
-#### close
+## close
 Closes the pool and forces all connections in the pool to close;
 
 ### Syntax
