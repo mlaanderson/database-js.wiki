@@ -15,38 +15,13 @@ var connection = new Connection({
 });
 ````
 
-### Properties
-#### DriverName
-__Type__: string
-
-The name of the driver module to be loaded. This can be the full module name or path, or it can be a simplified name which will be expanded. If the driver name is ``simple_name``, then the connection will look for ``database-js-simple_name`` first, followed by ``jsdbc-simple_name``, and finally ``simple_name``. If all of these fail, then an exception will be thrown.
-
-#### Username
-__Type__: string
-
-The username for authentication purposes. This can be null or undefined if the database does not require a username.
-
-#### Password
-__Type__: string
-
-The password for authentication purposes. This can be null or undefined if the database does not require a password.
-
-#### Hostname
-__Type__: string
-
-The name or IP address of the database host. This can be null or undefined if the database is not IP based. Some drivers will automatically set the driver hostname to localhost if this is omitted.
-
-#### Port
-__Type__: integer
-
-The IP port number used by the database host. This can be null or undefined if the database is not IP based. Some drivers will automatically set the driver port to the default if this is omitted.
-
-#### Database
-__Type__: string
-
-The name of the database on a host, or file path to be used by the connection.
-
-#### Parameters
-__Type__: string
-
-A list of parameters to pass to the driver, separated by ``&``
+# Properties
+| Property | Type | Description |
+|----------|------|-------------|
+|DriverName | string | The name of the driver module to be loaded.<br/>This can be the full module name or path, or it can be a simplified name which will be expanded.<br/>If the driver name is ``simple_name``, then the connection will look for ``database-js-simple_name`` first, followed by ``jsdbc-simple_name``, and finally ``simple_name``. If all of these fail, then an exception will be thrown. |
+| Username | string | The username for authentication purposes. This can be null or undefined if the database does not require a username. |
+| Password | string | The password for authentication purposes. This can be null or undefined if the database does not require a password. |
+| Hostname | string | The name or IP address of the database host. This can be null or undefined if the database is not IP based. Some drivers will automatically set the driver hostname to localhost if this is omitted. |
+| Port | integer | The IP port number used by the database host. This can be null or undefined if the database is not IP based. Some drivers will automatically set the driver port to the default if this is omitted. |
+| Database | string | The name of the database on a host, or file path to be used by the connection. |
+| Parameters | string | A list of additional parameters to pass to the driver, separated by ``&`` |
