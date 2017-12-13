@@ -8,32 +8,18 @@ A Connection provides a single connection to a database source. It provides the 
 new Connection( connection: string|ConnectionObject, driver?: DatabaseDriver )
 ````
 ## Arguments
-### connection
-__Type__: string or [ConnectionObject](API-ConnectionObject)
-
-Defines the connection parameters, including driver name, host name, credentials, and database.
-
-### driver
-__Type__: [DatabaseDriver](Drivers)
-
-An optional parameter. Used to pass in a specific driver class. If this is specified, the driver name is ignored in the connection argument.
+| Parameter | Type | Description |
+|-----------|------|-------------|
+|connection | string or [ConnectionObject](API-ConnectionObject) | Defines the connection parameters, including driver name, host name, credentials and database |
+|driver?    | [DatabaseDriver](Drivers)                          | Optional. Used to pass in a specific driver class. If this is specified, the driver name is ignored in the connection argument. |
 
 <hr/>
 
 # Properties
-## URL
-__Type__: string
-
-__Access__: read only
-
-Returns the derived connection URL string. Whether the connection is parsed from a passed string, or derived from a ConnectionObject, this property is always made up of the underlying ConnectionObject properties. This means it may be different from the passed value.
-
-## Driver
-__Type__: [DatabaseDriver](Drivers)
-
-__Access__: read only
-
-Returns a reference to the class used for the database driver.
+| Property | Type | Description |
+|----------|------|-------------|
+| URL      | string | The derived connection URL string. Whether the connection is parsed from a passed string, or derived from a ConnectionObject, this property is always made up of the underlying ConnectionObject properties. This means it may be different from the passed value. |
+| Driver   | [DatabaseDriver](Drivers) | Returns a reference to the class used for the database driver. |
 
 <hr/>
 
