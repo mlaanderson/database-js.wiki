@@ -4,9 +4,7 @@ A Connection provides a single connection to a database source. It provides the 
 * [Properties](#properties)
 * [Methods](#methods)
 # Syntax
-````
-new Connection( connection: string|ConnectionObject, driver?: DatabaseDriver )
-````
+``new Connection( connection: string|ConnectionObject, driver?: DatabaseDriver )``
 ## Arguments
 | Parameter | Type | Description |
 |-----------|------|-------------|
@@ -27,9 +25,8 @@ new Connection( connection: string|ConnectionObject, driver?: DatabaseDriver )
 ## createStatement
 Creates a new statement for querying or executing against the database.
 
-| Syntax |
-|--------|
-|``connection.createStatement( sql: string ) => Statement``|
+### Syntax 
+``connection.createStatement( sql: string ) => Statement``
 
 ### Arguments
 | Parameter | Type | Description |
@@ -46,9 +43,8 @@ Creates a new prepared statement for querying or executing against the database.
 
 This is the preferred method for creating reusable statements as it forces the preparation of the statement which significantly reduces the risk of SQL injection attacks.
 
-| Syntax |
-|--------|
-|``connection.prepareStatement( sql: string ) => PreparedStatement``|
+### Syntax 
+``connection.prepareStatement( sql: string ) => PreparedStatement``
 
 ### Arguments
 | Parameter | Type | Description |
@@ -63,9 +59,8 @@ This is the preferred method for creating reusable statements as it forces the p
 ## close
 Closes the current connection.
 
-| Syntax |
-|--------|
-|``connection.close() => Promise<boolean>``|
+### Syntax 
+``connection.close() => Promise<boolean>``
 
 ### Returns
 | Type | Description |
@@ -75,9 +70,8 @@ Closes the current connection.
 ## isTransactionSupported
 Indicates whether the underlying driver supports transactions.
 
-| Syntax |
-|--------|
-|``connection.isTransactionSupported() => boolean``
+### Syntax 
+``connection.isTransactionSupported() => boolean``
 
 ### Returns
 | Type | Description |
@@ -87,9 +81,8 @@ Indicates whether the underlying driver supports transactions.
 ## inTransaction
 Indicates whether the underlying driver is currently in a transaction.
 
-| Syntax |
-|--------|
-|``connection.inTransaction() => boolean``|
+### Syntax 
+``connection.inTransaction() => boolean``
 
 ### Returns
 | Type | Description |
@@ -99,9 +92,8 @@ Indicates whether the underlying driver is currently in a transaction.
 ## beginTransaction
 Begins a transaction on the underlying driver. Returns a promise to indicate if the transaction was successfully started.
 
-| Syntax |
-|--------|
-|``connection.beginTransaction() => Promise<boolean>``|
+### Syntax 
+``connection.beginTransaction() => Promise<boolean>``
 
 ### Returns
 | Type | Description |
@@ -111,9 +103,8 @@ Begins a transaction on the underlying driver. Returns a promise to indicate if 
 ## commit
 Commits a transaction on the underlying driver. Returns a promise to indicate if the transaction was successfully committed.
 
-| Syntax |
-|--------|
-|``connection.commit() => Promise<boolean>``|
+### Syntax 
+``connection.commit() => Promise<boolean>``
 
 ### Returns
 | Type | Description |
@@ -123,9 +114,8 @@ Commits a transaction on the underlying driver. Returns a promise to indicate if
 ## rollback
 Rolls back a transaction on the underlying driver. Returns a promise to indicate if the transaction was successfully rolled back.
 
-| Syntax |
-|--------|
-|``connection.rollback() => Promise<boolean>``|
+### Syntax 
+``connection.rollback() => Promise<boolean>``
 
 ### Returns
 | Type | Description |
