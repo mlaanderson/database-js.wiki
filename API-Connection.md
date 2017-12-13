@@ -26,6 +26,7 @@ new Connection( connection: string|ConnectionObject, driver?: DatabaseDriver )
 # Methods
 ## createStatement
 Creates a new statement for querying or executing against the database.
+
 | Syntax |
 |--------|
 |``connection.createStatement( sql: string ) => Statement``|
@@ -61,6 +62,7 @@ This is the preferred method for creating reusable statements as it forces the p
 
 ## close
 Closes the current connection.
+
 | Syntax |
 |--------|
 |``connection.close() => Promise<boolean>``|
@@ -72,6 +74,7 @@ Closes the current connection.
 
 ## isTransactionSupported
 Indicates whether the underlying driver supports transactions.
+
 | Syntax |
 |--------|
 |``connection.isTransactionSupported() => boolean``
@@ -83,6 +86,7 @@ Indicates whether the underlying driver supports transactions.
 
 ## inTransaction
 Indicates whether the underlying driver is currently in a transaction.
+
 | Syntax |
 |--------|
 |``connection.inTransaction() => boolean``|
@@ -94,6 +98,7 @@ Indicates whether the underlying driver is currently in a transaction.
 
 ## beginTransaction
 Begins a transaction on the underlying driver. Returns a promise to indicate if the transaction was successfully started.
+
 | Syntax |
 |--------|
 |``connection.beginTransaction() => Promise<boolean>``|
@@ -105,6 +110,7 @@ Begins a transaction on the underlying driver. Returns a promise to indicate if 
 
 ## commit
 Commits a transaction on the underlying driver. Returns a promise to indicate if the transaction was successfully committed.
+
 | Syntax |
 |--------|
 |``connection.commit() => Promise<boolean>``|
@@ -116,6 +122,7 @@ Commits a transaction on the underlying driver. Returns a promise to indicate if
 
 ## rollback
 Rolls back a transaction on the underlying driver. Returns a promise to indicate if the transaction was successfully rolled back.
+
 | Syntax |
 |--------|
 |``connection.rollback() => Promise<boolean>``|
