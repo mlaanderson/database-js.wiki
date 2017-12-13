@@ -17,7 +17,7 @@ Returns a Promise. Resolves to true if a transaction was rolled back.
 
 # Example
 This example will use the Promise syntax. We will assume the user has already determined that ``connection.isTransactionSupported()`` returns ``true``.
-````
+```javascript
 function addAdmin(username, password) {
     var statement1 = connection.prepareStatement("INSERT INTO roles (username, role) VALUES (?, ?)");
     var statement2 = connection.prepareStatement("INSERT INTO users (username, password) VALUES (?, crypt(?, gen_salt('bf', 8)))");    connection.beginTransaction()
@@ -62,10 +62,10 @@ function addAdmin(username, password) {
         // no transaction has been started here.
     });
 }
-````
+```
 
 That is a mess of promises. Let's redo that as an async function:
-````
+```javascript
 async function addAdmin(user, password) {
     let statement1, statement2;
     statement1 = connection.prepareStatement("INSERT INTO roles (username, role) VALUES (?, ?)");
@@ -84,4 +84,4 @@ async function addAdmin(user, password) {
         return false;
     }
 }
-````
+```
