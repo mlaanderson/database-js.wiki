@@ -10,7 +10,7 @@ This page lists currently known drivers and some brief instructions on creating 
 
 # Implementing a New Driver
 Writing a new wrapper around an existing database implementation in Node is fairly straight forward. The [database-js-mysql](//github.com/mlaanderson/database-js-mysql) wrapper is a good place to start. Generally the pattern will be like this:
-~~~~
+```javascript
 var baseDriver = require('base-driver');
 
 class Wrapper {
@@ -122,4 +122,4 @@ module.exports = {
         return new Wrapper(base);
     }
 };
-~~~~
+```
