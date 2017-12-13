@@ -1,25 +1,59 @@
 A Statement takes an SQL expression as a string and makes it executable or queryable against a database table.
-## Syntax
+
+* [Syntax](#syntax)
+* [Properties](#properties)
+* [Methods](#methods)
+# Syntax
 ``connection.createStatement( sql : string )``
+
+## Arguments
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| sql       |string|The SQL expression used to form the statement.|
+
+
+<hr/>
+
+# Methods
+## query
+Sends a query to the database after escaping and substituting any parameters passed in.
+
+### Syntax
+``statement.query( ...args: Array<any> ) => Promise<Array<any>>``
+
 ### Arguments
-#### sql
-__Type__: string
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| args | Array&lt;any&gt; | A [rest parameter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters) array of values to be substituted for the ``?`` tokens in the SQL. <br/> The number of parameters must match the number of ``?`` tokens. |
 
-The SQL expression used to form the statement.
+### Returns
+| Type | Description |
+|------|-------------|
+| Promise&lt;Array&lt;Object&gt;&gt; | An arry of database rows represented as JSON objects. |
 
-### Methods
-#### query
-__Syntax__
-````
-connection.createStatement( ...args: Array<any> ) => Array<any>
-````
-##### Arguments
-###### args
-__Type__: Array&lt;any&gt;
+## prepare
+Prepares the statement to receive parameters.
 
-The SQL string in the dialect of the underlying driver, with the exception that the parameter token is always a question mark ``?``.
+### Syntax
+``statement.prepare()``
 
-##### Returns
-__Type__: [Statement](API-Statement)
+### Returns
+| Type | Description |
+|------|-------------|
+| void | |
 
-A statement object which will be used for further database actions. This statement is reusable.
+## execute
+Executes a statement on the database after escaping and substituting any parameters passed in.
+
+### Syntax
+``statement.execute( ...args: Array<any> ) => any``
+
+### Arguments
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| args | Array&lt;any&gt; | A [rest parameter](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters) array of values to be substituted for the ``?`` tokens in the SQL. <br/> The number of parameters must match the number of ``?`` tokens. |
+
+### Returns
+| Type | Description |
+|------|-------------|
+| Promise&lt;Any&gt; | If the underlying driver returns anything, it will be returned in a promise. <br/> Not all drivers or databases have a return from an execute. |
