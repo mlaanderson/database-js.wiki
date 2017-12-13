@@ -2,8 +2,8 @@
 A Connection provides a single connection to a database source. It provides the ability to interact with a
 database through a common set of commands.
 
-````
-var connection = new Connection("database-js-postgres://user:password@host/database");
+```javascript
+var connection = new Connection("postgres://user:password@host/database");
 var statement = connection.prepareStatement("SELECT username FROM users WHERE username = ? and password = crypt(?, password)");
 statement.query(username, password).then((rows) => {
     if (rows.length == 1) {
@@ -14,11 +14,11 @@ statement.query(username, password).then((rows) => {
 }).catch((error) => {
     console.log(error);
 });
-````
+```
 
 ## [StaticPool](API-StaticPool)
-````
-var pool = new StaticPool("database-js-postgres://user:password@host/database");
+```javascript
+var pool = new StaticPool("postgres://user:password@host/database");
 var connection = pool.getConnection();
 var statement = connection.prepareStatement("SELECT username FROM users WHERE username = ? and password = crypt(?, password)");
 statement.query(username, password).then((rows) => {
@@ -32,11 +32,11 @@ statement.query(username, password).then((rows) => {
     console.log(error);
     connection.close(); // the connection is released back to the pool
 });
-````
+```
 
 ## [DynamicPool](API-DynamicPool)
-````
-var pool = new DynamicPool("database-js-postgres://user:password@host/database");
+```javascript
+var pool = new DynamicPool("postgres://user:password@host/database");
 var connection = pool.getConnection();
 var statement = connection.prepareStatement("SELECT username FROM users WHERE username = ? and password = crypt(?, password)");
 statement.query(username, password).then((rows) => {
@@ -50,4 +50,4 @@ statement.query(username, password).then((rows) => {
     console.log(error);
     connection.close(); // the connection is released back to the pool
 });
-````
+```
