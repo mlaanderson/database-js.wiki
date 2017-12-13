@@ -6,7 +6,9 @@ The DynamicPool is a [Pool](Examples-Pools.md) implementation where the pools fo
 * [Properties](#properties)
 * [Methods](#methods)
 # Syntax
-``new DynamicPool( connection: string | ConnectionObject, poolSize: integer, driver?: DatabaseDriver )``
+```javascript
+new DynamicPool( connection: string | ConnectionObject, poolSize: integer, driver?: DatabaseDriver )
+```
 
 ## Arguments
 | Parameter | Type | Description |
@@ -31,7 +33,9 @@ The DynamicPool is a [Pool](Examples-Pools.md) implementation where the pools fo
 Retrieves an available connection from the pool, or adds one if required.
 
 ### Syntax
-``getConnection() => PooledConnection``
+```javascript
+getConnection() => PooledConnection
+```
 
 ### Returns
 | Type | Description |
@@ -42,7 +46,9 @@ Retrieves an available connection from the pool, or adds one if required.
 Closes the pool and forces all connections in the pool to close;
 
 ### Syntax
-``close() => Promise<boolean>``
+```javascript
+close() => Promise<boolean>
+```
 
 ### Returns
 | Type | Description |
