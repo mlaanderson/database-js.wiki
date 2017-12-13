@@ -25,109 +25,103 @@ new Connection( connection: string|ConnectionObject, driver?: DatabaseDriver )
 
 # Methods
 ## createStatement
-__Syntax__
-````
-connection.createStatement( sql: string ) => Statement
-````
-### Arguments
-#### sql
-__Type__: string
+Creates a new statement for querying or executing against the database.
+| Syntax |
+|--------|
+|``connection.createStatement( sql: string ) => Statement``|
 
-The SQL string in the dialect of the underlying driver, with the exception that the parameter token is always a question mark ``?``.
+### Arguments
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| sql       | string | The SQL string in the dialect of the underlying driver, with the exception that the parameter token is always a question mark ``?``. |
 
 ### Returns
-__Type__: [Statement](API-Statement)
-
-A statement object which will be used for further database actions. This statement is reusable.
+| Type | Description |
+|------|-------------|
+| [Statement](API-Statement) | A statement object which will be used for further database actions. This statement is reusable. |
 
 ## prepareStatement
-__Syntax__
-````
-connection.prepareStatement( sql: string ) => PreparedStatement
-````
-### Arguments
-#### sql
-__Type__: string
-
-The SQL string in the dialect of the underlying driver, with the exception that the parameter token is always a question mark ``?``.
-
-### Returns
-__Type__: [PreparedStatement](API-PreparedStatement)
-
-A prepared statement object which will be used for further database actions. This statement is reusable.
+Creates a new prepared statement for querying or executing against the database. 
 
 This is the preferred method for creating reusable statements as it forces the preparation of the statement which significantly reduces the risk of SQL injection attacks.
 
-## close
-__Syntax__
-````
-connection.close() => Promise<boolean>
-````
+| Syntax |
+|--------|
+|``connection.prepareStatement( sql: string ) => PreparedStatement``|
 
-Closes the current connection.
+### Arguments
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| sql       | string | The SQL string in the dialect of the underlying driver, with the exception that the parameter token is always a question mark ``?``. |
 
 ### Returns
-__Type__: Promise&lt;boolean&gt;
+| Type | Description |
+|------|-------------|
+| [PreparedStatement](API-PreparedStatement) | A prepared statement object which will be used for further database actions. This statement is reusable. |
 
-Returns a boolean promise that always resolves to true unless an error occurs in which case the promise is rejected.
+## close
+Closes the current connection.
+| Syntax |
+|--------|
+|``connection.close() => Promise<boolean>``|
+
+### Returns
+| Type | Description |
+|------|-------------|
+| Promise&lt;boolean&gt; | A boolean promise that always resolves to true unless an error occurs in which case the promise is rejected. |
 
 ## isTransactionSupported
-__Syntax__
-````
-connection.isTransactionSupported() => boolean
-````
 Indicates whether the underlying driver supports transactions.
+| Syntax |
+|--------|
+|``connection.isTransactionSupported() => boolean``
 
 ### Returns
-__Type__: boolean
-
-Returns true if the driver supports transactions, false if it does not or if the driver is a pre 1.3.0 driver which does not indicate transaction support.
+| Type | Description |
+|------|-------------|
+| boolean | True if the driver supports transactions. <br/> False if it does not or if the driver is a pre 1.3.0 driver which does not indicate transaction support.|
 
 ## inTransaction
-__Syntax__
-````
-connection.inTransaction() => boolean
-````
 Indicates whether the underlying driver is currently in a transaction.
+| Syntax |
+|--------|
+|``connection.inTransaction() => boolean``|
 
 ### Returns
-__Type__: boolean
-
-Returns true if the driver is currently in a transaction, false if it is not in a transaction or does not support transactions.
+| Type | Description |
+|------|-------------|
+| boolean | True if the driver is currently in a transaction. <br/>False if it is not in a transaction or does not support transactions.|
 
 ## beginTransaction
-__Syntax__
-````
-connection.beginTransaction() => Promise<boolean>
-````
 Begins a transaction on the underlying driver. Returns a promise to indicate if the transaction was successfully started.
+| Syntax |
+|--------|
+|``connection.beginTransaction() => Promise<boolean>``|
 
 ### Returns
-__Type__: Promise&lt;boolean&gt;
-
-Returns a boolean promise which resolves to true if a transaction was started and false if one was not started. Transactions can fail to start if the driver does not support transactions.
+| Type | Description |
+|------|-------------|
+| Promise&lt;boolean&gt; | Resolves to true if a transaction was started and false if one was not started. Transactions can fail to start if the driver does not support transactions. |
 
 ## commit
-__Syntax__
-````
-connection.commit() => Promise<boolean>
-````
 Commits a transaction on the underlying driver. Returns a promise to indicate if the transaction was successfully committed.
+| Syntax |
+|--------|
+|``connection.commit() => Promise<boolean>``|
 
 ### Returns
-__Type__: Promise&lt;boolean&gt;
-
-Returns a boolean promise which resolves to true if a transaction was committed and false if one was not committed. Transactions can fail to commit if no transaction was started, or if the driver does not support transactions.
+| Type | Description |
+|------|-------------|
+| Promise&lt;boolean&gt; | Resolves to true if a transaction was committed and false if one was not committed. Transactions can fail to commit if no transaction was started, or if the driver does not support transactions. |
 
 ## rollback
-__Syntax__
-````
-connection.rollback() => Promise<boolean>
-````
 Rolls back a transaction on the underlying driver. Returns a promise to indicate if the transaction was successfully rolled back.
+| Syntax |
+|--------|
+|``connection.rollback() => Promise<boolean>``|
 
 ### Returns
-__Type__: Promise&lt;boolean&gt;
-
-Returns a boolean promise which resolves to true if a transaction was rolled back and false if one was not rolled back. Transactions can fail to rolled back if no transaction was started, or if the driver does not support transactions.
+| Type | Description |
+|------|-------------|
+| Promise&lt;boolean&gt; | Resolves to true if a transaction was rolled back and false if one was not rolled back. Transactions can fail to rolled back if no transaction was started, or if the driver does not support transactions. |
 
