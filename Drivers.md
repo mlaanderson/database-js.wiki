@@ -8,6 +8,7 @@ This page lists currently known drivers and some brief instructions on creating 
 * [INI files](//github.com/mlaanderson/database-js-ini)
 * [Excel files](//github.com/mlaanderson/database-js-xlsx)
 * [CSV files](//github.com/mlaanderson/database-js-csv)
+* [JSON files](//github.com/thiagodp/database-js-json)
 
 # Implementing a New Driver
 Writing a new wrapper around an existing database implementation in Node is fairly straight forward. The [database-js-mysql](//github.com/mlaanderson/database-js-mysql) wrapper is a good place to start. Generally the pattern will be like this:
