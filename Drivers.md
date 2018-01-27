@@ -1,7 +1,7 @@
 This page lists currently known drivers and some brief instructions on creating new drivers.
 # Driver List
 * [MySQL](//github.com/mlaanderson/database-js-mysql)
-* [PostgreSQL](//github.com/mlaanderson/database-js-postgresql)
+* [PostgreSQL](//github.com/mlaanderson/database-js-postgres)
 * [SQLite](//github.com/mlaanderson/database-js-sqlite)
 * [ActiveX Data Objects](//github.com/mlaanderson/database-js-adodb)
 * [Firebase](//github.com/mlaanderson/database-js-firebase)
