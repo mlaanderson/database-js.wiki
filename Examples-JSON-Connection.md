@@ -26,3 +26,7 @@ var Connection = require('database-js2').Connection;
     }
 })();
 ```
+
+See more on [Basic Usage](https://github.com/thiagodp/database-js-json#basic-options)
+
+See [Advanced Usage](https://github.com/thiagodp/database-js-json#additional-options)
