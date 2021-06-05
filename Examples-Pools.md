@@ -16,3 +16,27 @@ await connection.close(); // just releases the connection to the pool
 
 await pool.close(); // actually closes all the connections and empties the pool
 ````
+
+Example:
+```js
+// test.js ---> It can be execute with node test.js after installing database-js-sqlite
+var Pool = require('.').DynamicPool;
+var args = process.argv.slice(2);
+
+if (args.length < 1) { args.push('South Dakota'); }
+
+( async () => {
+    let pool = new Pool("sqlite:///test.sqlite");
+    let connection = pool.getConnection();
+    let statement, results;
+    try {
+        statement = await connection.prepareStatement("SELECT * FROM states WHERE State = ?");
+        results = await statement.query(args[0]);
+        console.log(results);
+    } catch (err) {
+        console.log(err);
+    } finally {
+        await pool.close();
+    }
+} )();
+```
